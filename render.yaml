@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: kirana-store-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
+      - key: STORE_NAME
+        value: श्री गणेश किराणा & जनरल स्टोअर
+      - key: STORE_OWNER
+        value: राजेश पाटील
+      - key: STORE_PHONE
+        value: "+919876543210"
+      - key: STORE_WHATSAPP
+        value: "919876543210"
