@@ -7,6 +7,7 @@ import Product from '../models/Product.js';
 import Offer from '../models/Offer.js';
 import Review from '../models/Review.js';
 import Store from '../models/Store.js';
+import { getProductImage, categoryImageMap } from './productImages.js';
 
 dotenv.config();
 
@@ -35,30 +36,30 @@ const categories = [
 ];
 
 const sampleProducts = [
-  { name: 'Basmati Rice Premium', nameMr: 'बासमती तांदूळ प्रीमियम', mrp: 120, price: 99, brand: 'India Gate', weight: '1 kg', stock: 50, category: 'rice', isFeatured: true, isBestSeller: true },
-  { name: 'Fortune Sunflower Oil', nameMr: 'फॉर्च्युन सूर्यफूल तेल', mrp: 180, price: 165, brand: 'Fortune', weight: '1 L', stock: 40, category: 'oil', isFeatured: true },
-  { name: 'Tata Tea Gold', nameMr: 'टाटा चहा गोल्ड', mrp: 520, price: 480, brand: 'Tata', weight: '500g', stock: 30, category: 'tea', isBestSeller: true },
-  { name: 'Amul Taaza Milk', nameMr: 'अमूल ताजे दूध', mrp: 30, price: 28, brand: 'Amul', weight: '500ml', stock: 100, category: 'dairy', isFeatured: true, isNewArrival: true },
-  { name: 'Britannia Good Day', nameMr: 'ब्रिटानिया गुड डे', mrp: 30, price: 25, brand: 'Britannia', weight: '150g', stock: 60, category: 'biscuits' },
-  { name: 'Maggi 2-Minute Noodles', nameMr: 'मॅगी २ मिनिट नूडल्स', mrp: 14, price: 12, brand: 'Maggi', weight: '70g', stock: 80, category: 'snacks', isBestSeller: true },
-  { name: 'Sugar (Madhur)', nameMr: 'साखर (मधूर)', mrp: 50, price: 45, brand: 'Madhur', weight: '1 kg', stock: 70, category: 'sugar' },
-  { name: 'Aashirvaad Atta', nameMr: 'आशीर्वाद आटा', mrp: 280, price: 260, brand: 'Aashirvaad', weight: '5 kg', stock: 35, category: 'wheat', isFeatured: true },
-  { name: 'Colgate Toothpaste', nameMr: 'कोलगेट टूथपेस्ट', mrp: 110, price: 99, brand: 'Colgate', weight: '200g', stock: 45, category: 'toiletries' },
-  { name: 'Surf Excel Matic', nameMr: 'सर्फ एक्सेल मॅटिक', mrp: 320, price: 290, brand: 'Surf Excel', weight: '1 kg', stock: 25, category: 'cleaning' },
-  { name: 'Everest Garam Masala', nameMr: 'एव्हरेस्ट गरम मसाला', mrp: 80, price: 72, brand: 'Everest', weight: '100g', stock: 40, category: 'masala' },
-  { name: 'Coca Cola', nameMr: 'कोका कोला', mrp: 40, price: 35, brand: 'Coca Cola', weight: '750ml', stock: 90, category: 'cold-drinks' },
-  { name: 'Onion (Kanda)', nameMr: 'कांदा', mrp: 40, price: 35, brand: 'Local', weight: '1 kg', stock: 50, category: 'vegetables', isNewArrival: true },
-  { name: 'Tomato (Tamatar)', nameMr: 'टोमॅटो', mrp: 50, price: 45, brand: 'Local', weight: '1 kg', stock: 40, category: 'vegetables' },
-  { name: 'Banana (Kela)', nameMr: 'केळे', mrp: 60, price: 50, brand: 'Local', weight: '1 dozen', stock: 30, category: 'fruits' },
-  { name: 'Nescafe Classic', nameMr: 'नेस्कॅफे क्लासिक', mrp: 320, price: 295, brand: 'Nescafe', weight: '100g', stock: 20, category: 'coffee' },
-  { name: 'Lays Classic Salted', nameMr: 'लेज क्लासिक सॉल्टेड', mrp: 20, price: 18, brand: 'Lays', weight: '52g', stock: 70, category: 'snacks' },
-  { name: 'Dettol Soap', nameMr: 'डेटॉल साबण', mrp: 45, price: 40, brand: 'Dettol', weight: '125g', stock: 55, category: 'toiletries' },
-  { name: 'Pampers Baby Diapers', nameMr: 'पॅम्पर्स बेबी डायपर', mrp: 999, price: 899, brand: 'Pampers', weight: 'Pack of 24', stock: 15, category: 'baby-care' },
-  { name: 'Pedigree Dog Food', nameMr: 'पेडिग्री डॉग फूड', mrp: 450, price: 420, brand: 'Pedigree', weight: '1.2 kg', stock: 10, category: 'pet-food' },
-  { name: 'Classmate Notebook', nameMr: 'क्लासमेट नोटबुक', mrp: 60, price: 50, brand: 'Classmate', weight: '172 pages', stock: 40, category: 'stationery' },
-  { name: 'Haldiram Namkeen', nameMr: 'हल्दीराम नमकीन', mrp: 50, price: 45, brand: 'Haldiram', weight: '200g', stock: 35, category: 'snacks', isNewArrival: true },
-  { name: 'Amul Butter', nameMr: 'अमूल लोणी', mrp: 58, price: 55, brand: 'Amul', weight: '100g', stock: 45, category: 'dairy' },
-  { name: 'MDH Chana Masala', nameMr: 'एमडीएच चना मसाला', mrp: 70, price: 65, brand: 'MDH', weight: '100g', stock: 30, category: 'masala' },
+  { name: 'Basmati Rice Premium', nameMr: 'बासमती तांदूळ प्रीमियम', mrp: 120, price: 99, brand: 'India Gate', weight: '1 kg', stock: 50, category: 'rice', imageKey: 'basmati-rice', isFeatured: true, isBestSeller: true },
+  { name: 'Fortune Sunflower Oil', nameMr: 'फॉर्च्युन सूर्यफूल तेल', mrp: 180, price: 165, brand: 'Fortune', weight: '1 L', stock: 40, category: 'oil', imageKey: 'sunflower-oil', isFeatured: true },
+  { name: 'Tata Tea Gold', nameMr: 'टाटा चहा गोल्ड', mrp: 520, price: 480, brand: 'Tata', weight: '500g', stock: 30, category: 'tea', imageKey: 'tea', isBestSeller: true },
+  { name: 'Amul Taaza Milk', nameMr: 'अमूल ताजे दूध', mrp: 30, price: 28, brand: 'Amul', weight: '500ml', stock: 100, category: 'dairy', imageKey: 'milk', isFeatured: true, isNewArrival: true },
+  { name: 'Britannia Good Day', nameMr: 'ब्रिटानिया गुड डे', mrp: 30, price: 25, brand: 'Britannia', weight: '150g', stock: 60, category: 'biscuits', imageKey: 'biscuits' },
+  { name: 'Maggi 2-Minute Noodles', nameMr: 'मॅगी २ मिनिट नूडल्स', mrp: 14, price: 12, brand: 'Maggi', weight: '70g', stock: 80, category: 'snacks', imageKey: 'noodles', isBestSeller: true },
+  { name: 'Sugar (Madhur)', nameMr: 'साखर (मधूर)', mrp: 50, price: 45, brand: 'Madhur', weight: '1 kg', stock: 70, category: 'sugar', imageKey: 'sugar' },
+  { name: 'Aashirvaad Atta', nameMr: 'आशीर्वाद आटा', mrp: 280, price: 260, brand: 'Aashirvaad', weight: '5 kg', stock: 35, category: 'wheat', imageKey: 'wheat-flour', isFeatured: true },
+  { name: 'Colgate Toothpaste', nameMr: 'कोलगेट टूथपेस्ट', mrp: 110, price: 99, brand: 'Colgate', weight: '200g', stock: 45, category: 'toiletries', imageKey: 'toothpaste' },
+  { name: 'Surf Excel Matic', nameMr: 'सर्फ एक्सेल मॅटिक', mrp: 320, price: 290, brand: 'Surf Excel', weight: '1 kg', stock: 25, category: 'cleaning', imageKey: 'detergent' },
+  { name: 'Everest Garam Masala', nameMr: 'एव्हरेस्ट गरम मसाला', mrp: 80, price: 72, brand: 'Everest', weight: '100g', stock: 40, category: 'masala', imageKey: 'masala' },
+  { name: 'Coca Cola', nameMr: 'कोका कोला', mrp: 40, price: 35, brand: 'Coca Cola', weight: '750ml', stock: 90, category: 'cold-drinks', imageKey: 'cola' },
+  { name: 'Onion (Kanda)', nameMr: 'कांदा', mrp: 40, price: 35, brand: 'Local', weight: '1 kg', stock: 50, category: 'vegetables', imageKey: 'onion', isNewArrival: true },
+  { name: 'Tomato (Tamatar)', nameMr: 'टोमॅटो', mrp: 50, price: 45, brand: 'Local', weight: '1 kg', stock: 40, category: 'vegetables', imageKey: 'tomato' },
+  { name: 'Banana (Kela)', nameMr: 'केळे', mrp: 60, price: 50, brand: 'Local', weight: '1 dozen', stock: 30, category: 'fruits', imageKey: 'banana' },
+  { name: 'Nescafe Classic', nameMr: 'नेस्कॅफे क्लासिक', mrp: 320, price: 295, brand: 'Nescafe', weight: '100g', stock: 20, category: 'coffee', imageKey: 'coffee' },
+  { name: 'Lays Classic Salted', nameMr: 'लेज क्लासिक सॉल्टेड', mrp: 20, price: 18, brand: 'Lays', weight: '52g', stock: 70, category: 'snacks', imageKey: 'chips' },
+  { name: 'Dettol Soap', nameMr: 'डेटॉल साबण', mrp: 45, price: 40, brand: 'Dettol', weight: '125g', stock: 55, category: 'toiletries', imageKey: 'soap' },
+  { name: 'Pampers Baby Diapers', nameMr: 'पॅम्पर्स बेबी डायपर', mrp: 999, price: 899, brand: 'Pampers', weight: 'Pack of 24', stock: 15, category: 'baby-care', imageKey: 'diapers' },
+  { name: 'Pedigree Dog Food', nameMr: 'पेडिग्री डॉग फूड', mrp: 450, price: 420, brand: 'Pedigree', weight: '1.2 kg', stock: 10, category: 'pet-food', imageKey: 'pet-food' },
+  { name: 'Classmate Notebook', nameMr: 'क्लासमेट नोटबुक', mrp: 60, price: 50, brand: 'Classmate', weight: '172 pages', stock: 40, category: 'stationery', imageKey: 'notebook' },
+  { name: 'Haldiram Namkeen', nameMr: 'हल्दीराम नमकीन', mrp: 50, price: 45, brand: 'Haldiram', weight: '200g', stock: 35, category: 'snacks', imageKey: 'namkeen', isNewArrival: true },
+  { name: 'Amul Butter', nameMr: 'अमूल लोणी', mrp: 58, price: 55, brand: 'Amul', weight: '100g', stock: 45, category: 'dairy', imageKey: 'butter' },
+  { name: 'MDH Chana Masala', nameMr: 'एमडीएच चना मसाला', mrp: 70, price: 65, brand: 'MDH', weight: '100g', stock: 30, category: 'masala', imageKey: 'chana-masala' },
 ];
 
 const seed = async () => {
@@ -88,17 +89,25 @@ const seed = async () => {
       role: 'customer',
     });
 
-    const createdCategories = await Category.insertMany(categories);
+    const createdCategories = await Category.insertMany(
+      categories.map((c) => ({
+        ...c,
+        image: categoryImageMap[c.slug] || '',
+      }))
+    );
     const catMap = {};
     createdCategories.forEach((c) => { catMap[c.slug] = c._id; });
 
-    const products = sampleProducts.map((p, i) => ({
-      ...p,
-      slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') + `-${i}`,
-      category: catMap[p.category],
-      images: [`https://picsum.photos/seed/${i + 1}/400/400`],
-      isAvailable: true,
-    }));
+    const products = sampleProducts.map((p, i) => {
+      const { imageKey, category, ...rest } = p;
+      return {
+        ...rest,
+        slug: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') + `-${i}`,
+        category: catMap[category],
+        images: [getProductImage(imageKey, category)],
+        isAvailable: true,
+      };
+    });
 
     await Product.insertMany(products);
 
